@@ -41,11 +41,22 @@ export default defineConfig(({ mode }) => {
             },
           },
           shared: {
-            react: { singleton: true },
-            'react-dom': { singleton: true },
+            react: {
+              singleton: true,
+              requiredVersion: '^19.0.0',
+              eager: true,
+            },
+            'react-dom': {
+              singleton: true,
+              requiredVersion: '^19.0.0',
+              eager: true,
+            },
           },
         }),
     ].filter(Boolean),
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'react/jsx-runtime', 'react-dom/client'],
+    },
     resolve: isTest
       ? {
           alias: {

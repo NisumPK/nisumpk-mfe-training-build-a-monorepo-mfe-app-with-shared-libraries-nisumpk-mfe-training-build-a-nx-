@@ -14,11 +14,13 @@ export default defineConfig(() => ({
     host: 'localhost',
     cors: true,
     origin: 'http://localhost:4201',
+    strictPort: true,
   },
   preview: {
     port: 4201,
     host: 'localhost',
     cors: true,
+    strictPort: true,
   },
   plugins: [
     react(),
@@ -31,14 +33,20 @@ export default defineConfig(() => ({
       exposes: {
         './ProductList': './src/app/product-list.tsx',
       },
+      // Keep shared light so the Shop remote can also boot standalone.
       shared: {
         react: { singleton: true },
         'react-dom': { singleton: true },
       },
-      // Ensure remote CSS is available when ProductList loads in the Shell host.
       bundleAllCSS: true,
     }),
   ],
+  resolve: {
+    dedupe: ['react', 'react-dom'],
+  },
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'react/jsx-runtime', 'react-dom/client'],
+  },
   build: {
     target: 'chrome89',
     outDir: '../../dist/apps/shop',
