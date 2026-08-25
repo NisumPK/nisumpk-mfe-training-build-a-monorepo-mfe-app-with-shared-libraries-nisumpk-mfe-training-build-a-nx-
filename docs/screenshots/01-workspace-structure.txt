@@ -1,0 +1,51 @@
+nx-mfe-workspace/
+├── apps/
+│   ├── shell/          # Host / Consumer (port 4200)
+│   └── shop/           # Remote / Provider (port 4201)
+├── libs/
+│   ├── types/          # Shared Product interface
+│   └── ui/             # Shared Button, Card, Price
+├── docs/screenshots/
+├── nx.json
+├── package.json
+├── tsconfig.base.json
+└── README.md
+
+Detailed tree:
+apps/shell/@mf-types/index.d.ts
+apps/shell/@mf-types/shop/ProductList.d.ts
+apps/shell/@mf-types/shop/apis.d.ts
+apps/shell/@mf-types/shop/compiled-types/apps/shop/src/app/product-list.d.ts
+apps/shell/@mf-types/shop/compiled-types/apps/shop/src/app/products.d.ts
+apps/shell/@mf-types/shop/compiled-types/libs/types/src/index.d.ts
+apps/shell/@mf-types/shop/compiled-types/libs/types/src/lib/product.d.ts
+apps/shell/@mf-types/shop/compiled-types/libs/ui/src/index.d.ts
+apps/shell/@mf-types/shop/compiled-types/libs/ui/src/lib/button/button.d.ts
+apps/shell/@mf-types/shop/compiled-types/libs/ui/src/lib/card/card.d.ts
+apps/shell/@mf-types/shop/compiled-types/libs/ui/src/lib/price/price.d.ts
+apps/shell/project.json
+apps/shell/src/app/app.spec.tsx
+apps/shell/src/app/app.tsx
+apps/shell/src/main.tsx
+apps/shell/src/remotes.d.ts
+apps/shell/vite.config.mts
+apps/shop/project.json
+apps/shop/src/app/app.spec.tsx
+apps/shop/src/app/app.tsx
+apps/shop/src/app/product-list.spec.tsx
+apps/shop/src/app/product-list.tsx
+apps/shop/src/app/products.ts
+apps/shop/src/main.tsx
+apps/shop/vite.config.mts
+libs/types/project.json
+libs/types/src/index.ts
+libs/types/src/lib/product.ts
+libs/ui/project.json
+libs/ui/src/index.ts
+libs/ui/src/lib/button/button.spec.tsx
+libs/ui/src/lib/button/button.tsx
+libs/ui/src/lib/card/card.spec.tsx
+libs/ui/src/lib/card/card.tsx
+libs/ui/src/lib/price/price.spec.tsx
+libs/ui/src/lib/price/price.tsx
+libs/ui/vite.config.mts
