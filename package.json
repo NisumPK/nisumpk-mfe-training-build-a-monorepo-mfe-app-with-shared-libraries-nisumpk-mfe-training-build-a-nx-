@@ -1,0 +1,41 @@
+{
+  "name": "northstar-mfe",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npm run build && concurrently -k -n SHOP,SHELL \"npm run preview:shop\" \"npm run preview:shell\"",
+    "start:shell": "npm run build:shell && npm run preview:shell",
+    "start:shop": "npm run build:shop && npm run preview:shop",
+    "preview:shell": "vite preview --config apps/shell/vite.config.ts",
+    "preview:shop": "vite preview --config apps/shop/vite.config.ts",
+    "build:shell": "nx build shell",
+    "build:shop": "nx build shop",
+    "build": "nx run-many -t build --all",
+    "test": "nx run-many -t test --all",
+    "lint": "nx run-many -t lint --all"
+  },
+  "dependencies": {
+    "@originjs/vite-plugin-federation": "^1.4.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@nx/eslint": "^21.5.2",
+    "@nx/js": "^21.5.2",
+    "@nx/react": "^21.5.2",
+    "@nx/vite": "^21.5.2",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.18.1",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "jsdom": "^26.1.0",
+    "nx": "^21.5.2",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
